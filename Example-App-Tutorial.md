@@ -5,29 +5,29 @@ We are going to build a rails app that lets users collect tree data in the field
 ### Step 1
 Create a new Rails application with a PostgreSQL database.
 
-`$ rails new collect_app --database=postgresql`
+    $ rails new collect_app --database=postgresql
 
 ### Step 2
 Create the database
 
-`$ rails db:create`
+    $ rails db:create
 
 ### Step 3
 Start the server.
 Navigate to localhost:3000 to make sure you are up and running.
 
-`$ rails s`
+   $ rails s
 
 ### Step 4
 This application will let users submit tree surveys that show the tree's species and gps coordinates.
 Generate a scaffold for trees.
 
-`$ rails g scaffold trees species:string coordinates:jsonb metadata:jsonb`
+    $ rails g scaffold trees species:string coordinates:jsonb metadata:jsonb
 
 ### Step 5
 Migrate the database
 
-`$ rails db:migrate`
+    $ rails db:migrate
 
 ### Step 6
 In config/routes.rb add these lines:  
@@ -35,28 +35,29 @@ In config/routes.rb add these lines:
     root to: 'trees#index'
     resources :trees 
 
-### step 7
+### Step 7
 Install Active Storage so that you can store your form files.
 
-`$ rails active_storage:install`
+    $ rails active_storage:install
 
 ### Step 8
 Migrate the database.
 
-`$ rails db:migrate`
+    $ rails db:migrate
 
 ### Step 9
 Collect requires your app to have an environment variable called 'DOMAIN'. So, we are going to add Figaro to the app to handle the environment variable.
 
 Add the Figaro gem:
 
-`gem 'figaro'  `
+    gem 'figaro'
 
 Install Figaro:
 
-`$ bundle install`
+    $ bundle install
 
-`$ bundle exec figaro install`
+    $ bundle exec figaro install
+
 
 ### Step 10
   Add this to config/application.yml:
@@ -77,7 +78,7 @@ So, add these to your gemfile:
 ### Step 12
 Now, install these gems
 
-`$ bundle install`
+    $ bundle install
 
 ### Step 13
 Run the Responders generator to install the responders gem.
@@ -87,12 +88,12 @@ Run the Responders generator to install the responders gem.
 ### Step 14
 Run the Collect generator to install the collect gem.
 
-`$ rails g collect:install`
+    $ rails g collect:install
 
 ### Step 15
 Collect will add a migration for a 'forms' table. So, migrate the database.
 
-`$ rails db:migrate`
+    $ rails db:migrate
 
 ### Step 16
 Update the odk_controller to account for our tree model.
@@ -169,7 +170,7 @@ https://ngrok.com/product
 
  2. Run this command
 
-`$ ngrok http 3000`
+    $ ngrok http 3000
 
 You will see the output that looks like this but with different values:
 
@@ -190,12 +191,12 @@ Paste that value in the config/application.yml file as the 'DOMAIN' variable.
 ### Step 19
 Now, that you have set up Ngrok, you should add this to the bottom of your config/environments/development.rb:
 
-`config.hosts.clear`
+    config.hosts.clear
 
 ### Step 20
 Restart the server to get these changes to work:
 
-`$ rails s`
+    $ rails s
 
 ### Step 21
 Now, we have to install and configure ODK Collect.
