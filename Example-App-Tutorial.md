@@ -81,110 +81,111 @@ Run the Collect generator to install the collect gem.
 Collect will add a migration for a 'forms' table. So, migrate the database.
 `$ rails db:migrate`
 
+### Step 16
+Update the odk_controller to account for our tree model.
+
+In controllers/collect/odk_controller.rb
+1. replace the set_example(record) method with the following:
+
+def set_tree_survey(record)
+  puts "=======================XML Object======================="
+  puts "### XML Object: #{record}"
+  puts "=======================XML Object======================="
+
+  t = Tree.new()
+   t.species = record[:species]
+    if record[:coordinates] == nil
+      t.coordinates = {"lat"=>"0.0", "lng"=>"0.0"}
+    else  
+      t.coordinates = set_coordinates(record)
+    end
+    t.metadata = set_metadata(record)
+  t
+end
+
+ 2. replace the prepare_object(model, record) block with this:
+
+def prepare_object(model, record)
+  puts "==============> #{model}"
+  case model
+  when 'tree_survey'
+    set_tree_survey(record)
+  else
+    nil
+  end unless model.nil? && record.nil?
+end
+
+
 ### Step 17
-  Take this excel file:
-  tree_survey.xlsx
+1.  Navigate to:
+  http://localhost:3000/collect/forms
 
-  upload it in:
-  https://getodk.org/xlsform/
+2.   Navigate to:
+  http://localhost:3000/collect/forms/new
 
-  then download the resulting xml file:
-  tree_survey.xml
+3. Fill out the form with this:
+**Name:** tree_survey
+**Description:** A survey for collecting tree data.
+**Document:** Upload the xml file found here: collect_app/test/fixtures/files/tree_survey.xml
 
-### Step 18
-  navigate to:
-  http://localhost:3000/skooter/forms/new
 
-### Step 19
-  Fill out the form like this:
-  Name: tree_survey
-  Description: tree_survey  
-  Upload: tree_survey.xml
+### Step 18 - Ngrok setup
+In order to test out the app in a development environment we need Ngrok.
+**If you already have Ngrok set up on your machine skip down to "Once you have Ngrok downloaded..."**
 
-### Step 20
-Open another terminal window from the project location
-Run:
+If you don't have Ngrok installed on your machine and you use Homebrew then you can use:
+
+    $ brew install --cask ngrok
+
+Or you can follow the installation instructions here: 
+https://ngrok.com/product
+
+**Once you have Ngrok downloaded do the following:**
+
+ 1. Open a new terminal window
+ 2. Run this command
 `$ ngrok http 3000`
-* You will need to set up ngrok on your machine for this to work
 
-Then, copy the forwarding url:  
-for example:
-https://52b50869d779.ngrok.io
+You will see the output that looks like this but with different values:
+--insert image
 
-And paste it in your config/application.yml:
+Copy the highlighted value that you see here:
+--insert image here
+
+Paste that value in the config/application.yml file as the 'DOMAIN' variable.
 
     production:
     development:
-      DOMAIN_PORT: "443"
-      DOMAIN: "https://52b50869d779.ngrok.io"
+      DOMAIN: "https://37a37a991be0.ngrok.io"
 
-Add this line to the bottom of your development.rb
 
+### Step 19
+Now, that you have set up Ngrok, you should add this to the bottom of your config/environments/development.rb:
 `config.hosts.clear`
 
-
-Restart the server:
-
+### Step 20
+Restart the server to get these changes to work:
 `$ rails s`
 
-
 ### Step 21
+Now, we have to install and configure ODK Collect.
+ 1. Install the ODK Collect app in your Android device.
+ 2. Open the ODK Collect app.
+ 3. Click the **menu icon** in the top right corner.
+ 4. Select **'General Settings'**.
+ 5. Select **'Server'**.
+ 6. Adjust the following settings:
+**Type:** ODK
+**URL:** https://37a37a991be0.ngrok.io/collect/
+*This url should be the same as the DOMAIN environment variable set in config/application.yml in your Rails app.
+*Custom server paths* 
+**Form list path:** /formList
+**Submission path:** /submission
+7. Go back to the ODK Collect main menu and select **"Get Blank Form"**.
+8. Download blank forms.
+9. Fill out a form.
+10. Send the completed form to server (this will send a form submission to your Rails app). 
 
-  Set up ODK Collect config in ODK Collect
 
-  Get tree survey form
 
-  Fill out survey
 
-  Send survey to the app's server
-
-### Step 22
-  In controllers/skooter/odk_controller.rb
-
-    1. replace the set_example(record) function with this:
-
-    def set_tree(record)
-      puts "=======================XML Object======================="
-      puts "### XML Object: #{record}"
-      puts "=======================XML Object======================="
-
-      t = Tree.new()
-       t.species = record[:species]
-        if record[:coordinates] == nil
-          t.coordinates = {"lat"=>"0.0", "lng"=>"0.0"}
-        else  
-          t.coordinates = set_coordinates(record)
-        end
-        t.metadata = set_metadata(record)
-      t
-    end
-
-    2. replace the prepare_object(model, record) block with this:
-
-      def prepare_object(model, record)
-        puts "==============> #{model}"
-        case model
-        # This 'example' must be the name of the xml file, the name, and the 
-        # description from http://localhost:3000/skooter/forms
-        # example should be the name of the model in the example, too.
-        when 'tree_survey'
-          set_tree(record)
-        else
-          nil
-        end unless model.nil? && record.nil?
-      end
-
-###Step 23
-
-  Fill out the form and send it to the server
-
-  Refresh your trees/index page and you should see a new tree saved in the database.
-
-### Step 24
-After you set up authorization go to `controllers/skooter/odk_controller.rb`:
-
-and uncomment line 6:
-
-`before_action :check_auth`
-
-You can also control access to the forms pages in the Rails app by using a before_action in `controllers/skooter/forms_controller.rb`:
