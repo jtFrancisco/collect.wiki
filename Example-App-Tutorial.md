@@ -16,7 +16,7 @@ Create the database
 Start the server.
 Navigate to localhost:3000 to make sure you are up and running.
 
-   $ rails s
+    $ rails s
 
 ### Step 4
 This application will let users submit tree surveys that show the tree's species and gps coordinates.
@@ -174,12 +174,12 @@ https://ngrok.com/product
 
 You will see the output that looks like this but with different values:
 
---insert image
+/Users/jefferson/Desktop/Screen Shot 2021-04-17 at 5.14.49 PM.png
+
 
 Copy the highlighted value that you see here:
 
---insert image here
-
+/Users/jefferson/Desktop/Screen Shot 2021-04-17 at 5.15.31 PM.png
 
 Paste that value in the config/application.yml file as the 'DOMAIN' variable.
 
