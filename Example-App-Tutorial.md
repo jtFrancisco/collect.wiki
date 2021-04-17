@@ -174,14 +174,25 @@ https://ngrok.com/product
 
 You will see the output that looks like this but with different values:
 
-/Users/jefferson/Desktop/Screen Shot 2021-04-17 at 5.14.49 PM.png
+    Session Status                online
+    Session Expires               1 hour, 28 minutes
+    Update                        update available (version 2.3.38, Ctrl-U to update)
+    Version                       2.3.35
+    Region                        United States (us)
+    Web Interface                 http://127.0.0.1:4040
+    Forwarding                    http://37a37a991be0.ngrok.io -> http://localhost:3000
+    Forwarding                    https://37a37a991be0.ngrok.io -> http://localhost:3000
+
+    Connections                   ttl     opn     rt1     rt5     p50     p90
+                                  0       0       0.00    0.00    0.00    0.00
 
 
-Copy the highlighted value that you see here:
+Copy the **Forwarding value with https** that you see in your terminal window:
 
-/Users/jefferson/Desktop/Screen Shot 2021-04-17 at 5.15.31 PM.png
+For example, I would copy: https://37a37a991be0.ngrok.io
 
-Paste that value in the config/application.yml file as the 'DOMAIN' variable.
+
+**Paste that value in the config/application.yml file as the 'DOMAIN' variable.**
 
     production:
     development:
@@ -197,6 +208,10 @@ Now, that you have set up Ngrok, you should add this to the bottom of your confi
 Restart the server to get these changes to work:
 
     $ rails s
+
+
+**Now your app is up and running and you are ready to go collect data!**
+
 
 ### Step 21
 Now, we have to install and configure ODK Collect.
@@ -234,5 +249,6 @@ Now, we have to install and configure ODK Collect.
 10. Send the completed form to server (this will send a form submission to your Rails app). 
 
 
+**Check your app and you should have a new tree saved in the database!**
 
 
