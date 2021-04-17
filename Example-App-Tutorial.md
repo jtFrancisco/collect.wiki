@@ -147,7 +147,9 @@ In controllers/collect/odk_controller.rb
 
 **Description:** A survey for collecting tree data.
 
-**Document:** Upload the xml file found here: collect_app/test/fixtures/files/tree_survey.xml
+**Document:** Upload the xml file found here: 
+
+collect_app/test/fixtures/files/tree_survey.xml
 
 
 ### Step 18 - Ngrok setup
