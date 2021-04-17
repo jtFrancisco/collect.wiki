@@ -7,6 +7,8 @@ Create a new Rails application with a PostgreSQL database.
 
     $ rails new collect_app --database=postgresql
 
+After your app is built, cd into the project.
+
 ### Step 2
 Create the database
 
