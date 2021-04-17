@@ -87,33 +87,33 @@ Update the odk_controller to account for our tree model.
 In controllers/collect/odk_controller.rb
 1. replace the set_example(record) method with the following:
 
-def set_tree_survey(record)
-  puts "=======================XML Object======================="
-  puts "### XML Object: #{record}"
-  puts "=======================XML Object======================="
+    def set_tree_survey(record)
+      puts "=======================XML Object======================="
+      puts "### XML Object: #{record}"
+      puts "=======================XML Object======================="
 
-  t = Tree.new()
-   t.species = record[:species]
-    if record[:coordinates] == nil
-      t.coordinates = {"lat"=>"0.0", "lng"=>"0.0"}
-    else  
-      t.coordinates = set_coordinates(record)
+      t = Tree.new()
+       t.species = record[:species]
+        if record[:coordinates] == nil
+          t.coordinates = {"lat"=>"0.0", "lng"=>"0.0"}
+        else  
+          t.coordinates = set_coordinates(record)
+        end
+        t.metadata = set_metadata(record)
+      t
     end
-    t.metadata = set_metadata(record)
-  t
-end
 
  2. replace the prepare_object(model, record) block with this:
 
-def prepare_object(model, record)
-  puts "==============> #{model}"
-  case model
-  when 'tree_survey'
-    set_tree_survey(record)
-  else
-    nil
-  end unless model.nil? && record.nil?
-end
+      def prepare_object(model, record)
+        puts "==============> #{model}"
+        case model
+        when 'tree_survey'
+          set_tree_survey(record)
+        else
+          nil
+        end unless model.nil? && record.nil?
+      end
 
 
 ### Step 17
