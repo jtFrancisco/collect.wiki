@@ -88,6 +88,7 @@ In controllers/collect/odk_controller.rb
 1. replace the set_example(record) method with the following:
 
     def set_tree_survey(record)
+      
       puts "=======================XML Object======================="
       puts "### XML Object: #{record}"
       puts "=======================XML Object======================="
@@ -106,6 +107,7 @@ In controllers/collect/odk_controller.rb
  2. replace the prepare_object(model, record) block with this:
 
       def prepare_object(model, record)
+        
         puts "==============> #{model}"
         case model
         when 'tree_survey'
