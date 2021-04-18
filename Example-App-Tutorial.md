@@ -250,11 +250,11 @@ So, it is the domain with /collect added at the end of the domain.
 
 7. Go back to the ODK Collect main menu and select **"Get Blank Form"**.
 
-8. Download blank forms.
+8. Select "Get selected"
 
-9. Fill out a form.
+9. Select "Fill Blank Form" and fill out the tree survey, save form and exit when competed.
 
-10. Send the completed form to server (this will send a form submission to your Rails app). 
+10. Select "Send Finalized Form" to send the completed form to server (this will send a form submission to your Rails app). 
 
 
 **Check your app and you should have a new tree saved in the database!**
