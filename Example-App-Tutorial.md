@@ -101,7 +101,7 @@ Collect will add a migration for a 'forms' table. So, migrate the database.
 Update the odk_controller to account for our tree model.
 
 In controllers/collect/odk_controller.rb
-1. replace the entire set_example(record) method with the following:
+1. replace the entire set_example(record) **[lines 33-47]** method with the following:
 
         def set_tree_survey(record)
           puts "=======================XML Object======================="
@@ -120,7 +120,7 @@ In controllers/collect/odk_controller.rb
         end
 
 
- 2. replace the prepare_object(model, record) method with this:
+ 2. replace the prepare_object(model, record) [lines 76-85] method with this:
 
 
         def prepare_object(model, record)
