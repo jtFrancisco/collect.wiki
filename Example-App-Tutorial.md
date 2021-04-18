@@ -120,7 +120,7 @@ In controllers/collect/odk_controller.rb
         end
 
 
- 2. replace the prepare_object(model, record) [lines 76-85] method with this:
+ 2. replace the prepare_object(model, record) **[lines 76-85]** method with this:
 
 
         def prepare_object(model, record)
