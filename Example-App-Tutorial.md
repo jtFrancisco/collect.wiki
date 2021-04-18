@@ -65,7 +65,7 @@ Install Figaro:
   Add this to config/application.yml:
 
        production:
-        development:
+       development:
           DOMAIN: "we-will-change-this-later"
 
 ### Step 11
