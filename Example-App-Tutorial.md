@@ -236,7 +236,10 @@ Now, we have to install and configure ODK Collect.
 
 **URL:** https://37a37a991be0.ngrok.io/collect/
 
-*This url must be the same as the DOMAIN environment variable set in config/application.yml **PLUS /collect**
+*This url must be the same as the DOMAIN environment variable set in config/application.yml 
+
+**PLUS /collect**
+
 So, it is the domain with /collect added at the end of the domain.
 
 *Custom server paths* 
